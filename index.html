@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Avanti × Bella Advisors</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* ============ TOKENS: committed dark premium world (Avanti brand) ============ */
+:root{
+  --onyx:#0F0F0F; --bg:#0e0e0d; --surface:#161615; --surface-2:#1e1e1c; --charcoal:#272727;
+  --line:rgba(230,216,193,.13); --line-strong:rgba(230,216,193,.22);
+  --ink:#F2EFE6; --ink-2:#d9d2c4; --stone:#BDAA93; --sand:#E6D8C1; --muted:#8f8677;
+  --forest:#1E2B1E; --forest-2:#24361f; --forest-line:#38492f;
+  --gold:#D4AF37; --gold-deep:#b8922b; --gold-soft:rgba(212,175,55,.12);
+  --radius:16px; --radius-sm:11px; --maxw:1180px;
+  --ease:cubic-bezier(.22,.61,.36,1); --shadow:0 24px 60px -30px rgba(0,0,0,.75);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.62;letter-spacing:.002em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+h1,h2,h3,.dfont{font-family:"Jost","Figtree",sans-serif}
+h2{font-weight:400;font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+p{margin:0 0 1rem}
+a{color:inherit}
+.eyebrow{font-family:"Jost",sans-serif;font-weight:500;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--stone)}
+
+/* ============ WORDMARK (placeholder for real logo) ============ */
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand .word{font-family:"Jost",sans-serif;font-weight:400;letter-spacing:.42em;font-size:1.05rem;color:var(--ink);padding-left:.42em}
+.brand .tick{width:12px;height:12px;border:1.5px solid var(--stone);transform:rotate(45deg);flex:none}
+
+/* ============ TOP BAR ============ */
+header.bar{position:sticky;top:0;z-index:60;background:rgba(14,14,13,.72);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.bar .meta{display:flex;align-items:center;gap:18px}
+.bar .tag{font-family:"Jost",sans-serif;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.bar .cta{font-family:"Jost",sans-serif;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--onyx);background:var(--sand);padding:.62em 1.2em;border-radius:100px;text-decoration:none;transition:background .3s var(--ease),transform .3s var(--ease)}
+.bar .cta:hover{background:var(--gold);transform:translateY(-1px)}
+@media(max-width:720px){.bar .tag{display:none}}
+
+/* ============ HERO ============ */
+.hero{position:relative;padding:clamp(56px,10vw,120px) 0 clamp(48px,7vw,86px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(58% 70% at 82% 8%,rgba(30,43,30,.55),transparent 60%),radial-gradient(46% 60% at 8% 92%,rgba(212,175,55,.06),transparent 62%)}
+.hero .wrap{position:relative;z-index:1}
+.hero .kicker{display:flex;align-items:center;gap:14px;margin-bottom:30px}
+.hero .kicker span{height:1px;width:46px;background:var(--line-strong)}
+.hero h1{font-family:"Jost",sans-serif;font-weight:300;font-size:clamp(2.5rem,6.4vw,5rem);line-height:1.02;letter-spacing:-.018em;margin:0 0 26px;text-wrap:balance;max-width:16ch}
+.hero h1 b{font-weight:500;color:var(--sand)}
+.hero h1 .gold{font-weight:500;font-style:normal;color:var(--gold)}
+.hero .lede{font-size:clamp(1.05rem,1.7vw,1.28rem);color:var(--ink-2);max-width:52ch;margin-bottom:36px}
+.hero .who{display:flex;flex-wrap:wrap;gap:16px 34px;padding-top:26px;border-top:1px solid var(--line)}
+.hero .who div{display:flex;flex-direction:column;gap:3px}
+.hero .who .k{font-family:"Jost",sans-serif;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hero .who .v{font-size:.98rem;color:var(--ink)}
+
+/* ============ SECTION SHELL ============ */
+section{padding:clamp(58px,8vw,104px) 0;position:relative}
+.sechead{max-width:60ch;margin-bottom:clamp(34px,4vw,54px)}
+.sechead .eyebrow{display:block;margin-bottom:16px}
+.sechead p{color:var(--ink-2);margin-top:16px;font-size:1.06rem}
+
+/* ============ OPPORTUNITY / COMPETITORS ============ */
+.opp{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.comp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.comp{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;display:flex;flex-direction:column;gap:14px;transition:border-color .35s var(--ease),transform .35s var(--ease)}
+.comp:hover{border-color:var(--forest-line);transform:translateY(-3px)}
+.comp h3{font-weight:500;font-size:1.16rem;margin:0;letter-spacing:-.01em}
+.comp .doing{color:var(--ink-2);font-size:.95rem}
+.comp .gap{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);font-size:.9rem;color:var(--stone)}
+.comp .gap b{color:var(--sand);font-weight:600}
+.opening{margin-top:34px;padding:30px 32px;border-radius:var(--radius);background:linear-gradient(90deg,var(--forest),var(--forest-2));border:1px solid var(--forest-line);display:flex;gap:22px;align-items:center}
+.opening .lbl{font-family:"Jost",sans-serif;letter-spacing:.24em;text-transform:uppercase;font-size:.7rem;color:var(--gold);white-space:nowrap}
+.opening p{margin:0;font-family:"Jost",sans-serif;font-weight:300;font-size:clamp(1.1rem,2vw,1.5rem);line-height:1.28;color:var(--ink)}
+.opening p b{font-weight:500;color:var(--sand)}
+@media(max-width:820px){.comp-grid{grid-template-columns:1fr}.opening{flex-direction:column;align-items:flex-start;gap:12px}}
+
+/* ============ PILLARS ============ */
+.pillars-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pillar{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px 30px 26px;display:flex;flex-direction:column;gap:16px;overflow:hidden;transition:border-color .4s var(--ease),transform .4s var(--ease),background .4s var(--ease)}
+.pillar:hover{border-color:var(--line-strong);transform:translateY(-4px);background:var(--surface-2)}
+.pillar .pidx{font-family:"Jost",sans-serif;font-weight:300;font-size:2.2rem;color:var(--forest-line);line-height:1;letter-spacing:-.02em}
+.pillar h3{font-weight:500;font-size:1.4rem;margin:0;letter-spacing:-.012em}
+.pillar .role{font-family:"Jost",sans-serif;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:-6px}
+.pillar ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.pillar li{position:relative;padding-left:22px;color:var(--ink-2);font-size:.97rem;line-height:1.5}
+.pillar li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border:1.5px solid var(--stone);transform:rotate(45deg)}
+.pillar li b{color:var(--sand);font-weight:600}
+.pillar .bound{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted);line-height:1.5}
+.pillar .bound b{color:var(--stone);font-weight:600}
+@media(max-width:760px){.pillars-grid{grid-template-columns:1fr}}
+
+/* ============ CALCULATOR ============ */
+.calc-sec{background:var(--surface);border-top:1px solid var(--line)}
+.calc{display:grid;grid-template-columns:1.35fr .95fr;gap:26px;align-items:start}
+.calc-col{display:flex;flex-direction:column;gap:14px}
+.svc{display:flex;align-items:center;gap:18px;width:100%;text-align:left;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm);padding:19px 22px;color:inherit;font:inherit;transition:border-color .3s var(--ease),background .3s var(--ease),transform .2s var(--ease)}
+.svc:hover{border-color:var(--line-strong)}
+.svc:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.svc[aria-checked="true"]{border-color:var(--stone);background:linear-gradient(90deg,rgba(189,170,147,.07),transparent 70%)}
+.svc .sw{flex:none;width:46px;height:27px;border-radius:100px;background:var(--charcoal);border:1px solid var(--line-strong);position:relative;transition:background .3s var(--ease),border-color .3s var(--ease)}
+.svc .sw::after{content:"";position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:var(--muted);transition:transform .3s var(--ease),background .3s var(--ease)}
+.svc[aria-checked="true"] .sw{background:var(--gold-soft);border-color:var(--gold)}
+.svc[aria-checked="true"] .sw::after{transform:translateX(19px);background:var(--gold)}
+.svc .body{flex:1;min-width:0}
+.svc .name{font-family:"Jost",sans-serif;font-weight:500;font-size:1.06rem;letter-spacing:-.005em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.svc .desc{font-size:.85rem;color:var(--muted);margin-top:3px}
+.svc .price{font-family:"Jost",sans-serif;font-weight:400;font-size:1.12rem;color:var(--sand);white-space:nowrap;font-variant-numeric:tabular-nums}
+.svc .price span{font-size:.72rem;color:var(--muted);letter-spacing:.02em}
+.chip{font-family:"Jost",sans-serif;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;padding:.28em .7em;border-radius:100px;border:1px solid var(--forest-line);color:var(--sand);background:var(--forest);font-weight:500}
+.chip.gold{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+.svc.alc[aria-checked="true"]{border-color:var(--forest-line);background:linear-gradient(90deg,rgba(30,43,30,.4),transparent 70%)}
+.svc.alc[aria-checked="true"] .sw{background:var(--forest);border-color:var(--forest-line)}
+.svc.alc[aria-checked="true"] .sw::after{background:var(--stone)}
+.pillar-hint{font-size:.82rem;color:var(--muted);margin:6px 4px 2px;display:flex;align-items:center;gap:8px;font-family:"Jost",sans-serif;letter-spacing:.04em}
+.pillar-hint::before{content:"";width:14px;height:1px;background:var(--line-strong)}
+
+/* summary panel */
+.summary{position:sticky;top:88px;background:linear-gradient(180deg,var(--surface-2),var(--bg));border:1px solid var(--line-strong);border-radius:var(--radius);padding:26px 26px 24px;box-shadow:var(--shadow)}
+.summary h3{font-family:"Jost",sans-serif;font-weight:500;font-size:1.02rem;letter-spacing:.02em;margin:0 0 4px}
+.summary .sub{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
+.term{cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 6px;text-align:center;color:var(--ink-2);font:inherit;transition:border-color .3s var(--ease),background .3s var(--ease),color .3s var(--ease)}
+.term:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.term .m{font-family:"Jost",sans-serif;font-size:1.32rem;font-weight:400;color:var(--ink);display:block;line-height:1}
+.term .u{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-top:5px}
+.term .save{font-size:.62rem;color:var(--gold);display:block;margin-top:4px;min-height:.9em;font-weight:600}
+.term[aria-checked="true"]{border-color:var(--gold);background:var(--gold-soft)}
+.term[aria-checked="true"] .u{color:var(--sand)}
+.lines{display:flex;flex-direction:column;gap:0;margin-bottom:8px}
+.line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.line .l{color:var(--ink-2)}
+.line .v{font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.line.credit .l,.line.credit .v{color:var(--gold)}
+.line.disc .l,.line.disc .v{color:var(--stone)}
+.line.alc .l,.line.alc .v{color:var(--sand)}
+.line.muted{opacity:.55}
+.total{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line-strong)}
+.total .l{font-family:"Jost",sans-serif;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--stone)}
+.total .v{font-family:"Jost",sans-serif;font-weight:400;font-size:2.5rem;line-height:.95;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.termtotal{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-size:.9rem}
+.termtotal .l{color:var(--muted)}
+.termtotal .v{font-family:"Jost",sans-serif;font-size:1.15rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.savepill{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--forest);border:1px solid var(--forest-line);border-radius:10px;padding:11px;font-size:.85rem;color:var(--sand);text-align:center;min-height:20px}
+.savepill b{color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
+.adspend{margin-top:14px;font-size:.78rem;color:var(--muted);line-height:1.5;display:flex;gap:9px}
+.adspend svg{flex:none;margin-top:2px}
+.summary .book{margin-top:20px;width:100%;display:block;text-align:center;text-decoration:none;font-family:"Jost",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:.82rem;background:var(--gold);color:var(--onyx);padding:15px;border-radius:11px;font-weight:500;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.summary .book:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(212,175,55,.5)}
+@media(max-width:900px){.calc{grid-template-columns:1fr}.summary{position:relative;top:0}}
+
+/* ============ CRM / INCLUDED ============ */
+.crm{background:var(--bg);border-top:1px solid var(--line)}
+.crm-card{display:grid;grid-template-columns:1.05fr 1fr;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.crm-card .inc{padding:36px 38px;background:linear-gradient(160deg,var(--surface-2),var(--surface))}
+.crm-card .misc{padding:36px 38px;border-left:1px solid var(--line);background:var(--bg)}
+.crm-card .tagline{font-family:"Jost",sans-serif;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.crm-card .inc h3{font-family:"Jost",sans-serif;font-weight:400;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.1;margin:0 0 14px;letter-spacing:-.01em}
+.crm-card .inc h3 b{color:var(--sand);font-weight:500}
+.crm-card .inc p{color:var(--ink-2);font-size:.98rem;margin:0 0 12px}
+.crm-card .inc p:last-of-type{margin-bottom:0}
+.crm-card .inc .crm-value{color:var(--ink);font-size:.95rem;padding:12px 16px;border:1px solid var(--gold);border-radius:10px;background:var(--gold-soft)}
+.crm-card .inc .crm-value b{color:var(--gold);font-weight:600}
+.crm-card .inc .feats{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.crm-card .inc .feats li{font-size:.8rem;color:var(--stone);border:1px solid var(--line);border-radius:100px;padding:.32em .85em}
+.crm-card .misc .tagline{color:var(--stone)}
+.crm-card .misc p{font-size:.86rem;color:var(--muted);margin:0 0 16px;line-height:1.55}
+.crm-card .misc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.crm-card .misc li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.85rem}
+.crm-card .misc li:last-child{border-bottom:0}
+.crm-card .misc li .n{color:var(--ink-2)}
+.crm-card .misc li .c{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.crm-card .misc .cof{margin-top:16px;font-size:.78rem;color:var(--stone);line-height:1.55;display:flex;gap:9px}
+.crm-card .misc .cof svg{flex:none;margin-top:2px;color:var(--gold)}
+@media(max-width:820px){.crm-card{grid-template-columns:1fr}.crm-card .misc{border-left:0;border-top:1px solid var(--line)}}
+
+/* ============ COMPLIANCE ============ */
+.trust{background:linear-gradient(180deg,var(--forest),var(--bg));border-top:1px solid var(--forest-line)}
+.trust-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.trust h2{color:var(--ink)}
+.trust p{color:var(--ink-2)}
+.trust .badges{display:flex;flex-direction:column;gap:12px}
+.badge{display:flex;gap:16px;align-items:flex-start;background:rgba(14,14,13,.5);border:1px solid var(--forest-line);border-radius:var(--radius-sm);padding:18px 20px}
+.badge .ic{flex:none;width:38px;height:38px;border-radius:9px;background:var(--gold-soft);border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold)}
+.badge h4{font-family:"Jost",sans-serif;font-weight:500;font-size:1rem;margin:0 0 4px;color:var(--ink)}
+.badge p{margin:0;font-size:.88rem;color:var(--stone)}
+@media(max-width:820px){.trust-grid{grid-template-columns:1fr;gap:26px}}
+
+/* ============ CTA / CLOSE ============ */
+.close{text-align:center;padding:clamp(70px,10vw,130px) 0}
+.close .word-lg{font-family:"Jost",sans-serif;font-weight:400;letter-spacing:.5em;font-size:1.1rem;color:var(--stone);margin:0 0 28px;padding-left:.5em}
+.close h2{font-family:"Jost",sans-serif;font-weight:300;font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;max-width:20ch;margin:0 auto 24px}
+.close h2 b{font-weight:500;color:var(--sand)}
+.close .gold{color:var(--gold);font-weight:500}
+.close p{color:var(--ink-2);max-width:46ch;margin:0 auto 34px}
+.close .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-primary,.btn-ghost{font-family:"Jost",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:.82rem;padding:15px 30px;border-radius:100px;text-decoration:none;font-weight:500;transition:all .3s var(--ease)}
+.btn-primary{background:var(--gold);color:var(--onyx)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(212,175,55,.5)}
+.btn-ghost{border:1px solid var(--line-strong);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--sand);background:rgba(230,216,193,.05)}
+.team{margin-top:54px;padding-top:30px;border-top:1px solid var(--line);display:flex;justify-content:center;gap:14px 44px;flex-wrap:wrap}
+.team div{display:flex;flex-direction:column;gap:2px}
+.team .k{font-family:"Jost",sans-serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.team .v{font-size:.95rem;color:var(--ink)}
+
+footer{border-top:1px solid var(--line);padding:40px 0 54px;background:var(--bg)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+footer .fnote{font-size:.76rem;color:var(--muted);max-width:56ch;line-height:1.6}
+footer .brand .word{font-size:.86rem}
+
+/* ============ REVEAL ANIM ============ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.reveal{opacity:1!important;transform:none!important;transition:none!important}}
+</style>
+
+<!-- ============================ TOP BAR ============================ -->
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Avanti Collective">
+      <span class="tick" aria-hidden="true"></span>
+      <span class="word">AVANTI</span>
+    </a>
+    <div class="meta">
+      <span class="tag">Content Partnership Proposal</span>
+      <a class="cta" href="#build">Build the plan</a>
+    </div>
+  </div>
+</header>
+
+<span id="top"></span>
+<!-- ============================ HERO ============================ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker eyebrow"><span></span>Avanti Collective &nbsp;×&nbsp; Bella Advisors</div>
+    <h1>Patrick is a <b>natural on camera.</b><br>Let's make that his <span class="gold">unfair advantage.</span></h1>
+    <p class="lede">A YouTube-first growth engine for a retirement firm that helps clients defuse the <b style="color:var(--sand);font-weight:600">retirement tax bomb</b>. Four pillars, one system, priced to start and built to stay compliant in a regulated market.</p>
+    <div class="who">
+      <div><span class="k">Prepared for</span><span class="v">Patrick, CEO &amp; Christina, COO</span></div>
+      <div><span class="k">Firm</span><span class="v">Bella Advisors · Metro Atlanta</span></div>
+      <div><span class="k">Presented by</span><span class="v">Tristan Oliver, Avanti Collective</span></div>
+      <div><span class="k">Project manager</span><span class="v">Valentina</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ OPPORTUNITY ============================ -->
+<section class="opp">
+  <div class="wrap">
+    <div class="sechead reveal">
+      <span class="eyebrow">The Opening</span>
+      <h2>Nobody in Metro Atlanta is doing this.</h2>
+      <p>Patrick's competitors are advertising without trust, or building trust without reach. Not one of them pairs a personal brand with a consistent YouTube system. That gap is the whole opportunity.</p>
+    </div>
+    <div class="comp-grid">
+      <div class="comp reveal">
+        <h3>Hoffman Financial</h3>
+        <div class="doing">Running Facebook ads, leaning on a Georgia Bulldogs partnership for credibility.</div>
+        <div class="gap"><b>The gap:</b> Ads don't push to a strong landing page. Borrowed credibility, no trust-building content.</div>
+      </div>
+      <div class="comp reveal">
+        <h3>GA Safe Retirement</h3>
+        <div class="doing">Decent explainer and landing-page videos. Good for referrals to understand the offer.</div>
+        <div class="gap"><b>The gap:</b> No paid reach. Content exists but is never amplified. No ongoing presence.</div>
+      </div>
+      <div class="comp reveal">
+        <h3>Strategic Wealth</h3>
+        <div class="doing">General advisory presence. No standout content or personal-brand strategy.</div>
+        <div class="gap"><b>The gap:</b> No family presence. None of them can replicate how Patrick knows his clients.</div>
+      </div>
+    </div>
+    <div class="opening reveal">
+      <span class="lbl">Bottom line</span>
+      <p>Combine a strong personal brand with a consistent YouTube-first system, and Bella Advisors <b>owns a lane no competitor is even standing in.</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PILLARS ============================ -->
+<section id="pillars">
+  <div class="wrap">
+    <div class="sechead reveal">
+      <span class="eyebrow">The Starter Plan</span>
+      <h2>Four pillars. One growth engine.</h2>
+      <p>Each pillar stands on its own and can be switched on as Bella is ready. Together they turn Patrick's voice into a system that generates trust, reach, and leads, on autopilot.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar reveal">
+        <div class="pidx">01</div>
+        <div><div class="role">Pillar One</div><h3>Social Media Strategy</h3></div>
+        <ul>
+          <li>Monthly content calendar &amp; topic direction</li>
+          <li>Title, hook &amp; thumbnail concepting</li>
+          <li><b>Every YouTube video transcribed into a written article</b> for Patrick's website, about 4 per month, delivered to a weekly folder or straight to your developer</li>
+          <li>Monthly analytics review &amp; course-correction</li>
+        </ul>
+        <div class="bound"><b>Where it stops:</b> Strategy sets direction and repurposes your content. It doesn't guarantee a specific view or lead count.</div>
+      </div>
+
+      <div class="pillar reveal">
+        <div class="pidx">02</div>
+        <div><div class="role">Pillar Two</div><h3>Google &amp; YouTube Ads</h3></div>
+        <ul>
+          <li>YouTube video-campaign build &amp; targeting <b>(primary)</b></li>
+          <li>Creative cut from your existing videos</li>
+          <li>A/B testing &amp; ongoing optimization</li>
+          <li>Special Ad Category setup + monthly reporting</li>
+        </ul>
+        <div class="bound"><b>Where it stops:</b> Ad spend is billed directly by Google to Bella. Landing-page builds are handled by AE; if Bella would rather not, Avanti can take them on per project. Google Search/Display is a Phase 2 expansion.</div>
+      </div>
+
+      <div class="pillar reveal">
+        <div class="pidx">03</div>
+        <div><div class="role">Pillar Three</div><h3>Social Media Management</h3></div>
+        <ul>
+          <li>Scheduling &amp; posting to <b>Instagram, Facebook, LinkedIn &amp; YouTube Shorts</b></li>
+          <li>2 to 3 posts per week, per platform, from content already produced</li>
+          <li>Caption &amp; hashtag writing</li>
+          <li><b>Shared access to the managed posting platform</b>, so your team can see the queue and jump in on replies</li>
+        </ul>
+        <div class="bound"><b>Where it stops:</b> Organic only. Automated comment/DM replies (ManyChat, CRM flows) aren't included. We scope those together.</div>
+      </div>
+
+      <div class="pillar reveal">
+        <div class="pidx">04</div>
+        <div><div class="role">Pillar Four</div><h3>Video Editing</h3></div>
+        <ul>
+          <li>2 to 4 long-form videos per month (6 to 10 min)</li>
+          <li><b>Short-form clips cut from every long-form</b> for Reels, Shorts &amp; Facebook</li>
+          <li>Thumbnails &amp; captions</li>
+          <li><b>We aim to get it right the first time.</b> A single revision round is reserved for compliance edits</li>
+        </ul>
+        <div class="bound"><b>Where it stops:</b> Patrick records the raw footage; re-shoots aren't included.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CALCULATOR ============================ -->
+<section class="calc-sec" id="build">
+  <div class="wrap">
+    <div class="sechead reveal">
+      <span class="eyebrow">Build Your Plan</span>
+      <h2>Compose the scope. See the number.</h2>
+      <p>Toggle the services Bella wants, choose a commitment term, and the total updates live. Strategy and Editing each run $2,250. Take both with Avanti and they combine to $3,500, a built-in $1,000 credit. Longer terms save 5% and 10%, rounded to the nearest $20.</p>
+    </div>
+
+    <div class="calc">
+      <div class="calc-col" id="svcList">
+        <div class="pillar-hint">Core content engine</div>
+        <button class="svc" role="switch" aria-checked="true" data-id="strat">
+          <span class="sw"></span>
+          <span class="body"><span class="name">Social Media Strategy</span><span class="desc">Calendar, direction &amp; articles from your videos</span></span>
+          <span class="price">$2,250<span> /mo</span></span>
+        </button>
+        <button class="svc" role="switch" aria-checked="true" data-id="edit">
+          <span class="sw"></span>
+          <span class="body"><span class="name">Video Editing</span><span class="desc">Long-form + shorts cut from it, thumbnails</span></span>
+          <span class="price">$2,250<span> /mo</span></span>
+        </button>
+
+        <div class="pillar-hint">Distribution &amp; reach</div>
+        <button class="svc" role="switch" aria-checked="true" data-id="smm">
+          <span class="sw"></span>
+          <span class="body"><span class="name">Social Media Management</span><span class="desc">IG · Facebook · LinkedIn · YouTube Shorts · shared platform access</span></span>
+          <span class="price">$500<span> /mo</span></span>
+        </button>
+        <button class="svc" role="switch" aria-checked="false" data-id="repMeta">
+          <span class="sw"></span>
+          <span class="body"><span class="name">Reputation: Meta</span><span class="desc">Human replies &amp; community on Facebook + Instagram</span></span>
+          <span class="price">$100<span> /mo</span></span>
+        </button>
+        <button class="svc" role="switch" aria-checked="false" data-id="repGoogle">
+          <span class="sw"></span>
+          <span class="body"><span class="name">Reputation: Google Reviews</span><span class="desc">Best for firms handling many reviews per month</span></span>
+          <span class="price">$100<span> /mo</span></span>
+        </button>
+
+        <div class="pillar-hint">Paid acquisition</div>
+        <button class="svc" role="switch" aria-checked="true" data-id="yt">
+          <span class="sw"></span>
+          <span class="body"><span class="name">YouTube Ads Management <span class="chip gold">Primary</span></span><span class="desc">Flat fee · ad spend paid to Google separately</span></span>
+          <span class="price">$1,500<span> /mo</span></span>
+        </button>
+        <button class="svc" role="switch" aria-checked="false" data-id="ga">
+          <span class="sw"></span>
+          <span class="body"><span class="name">Google Search &amp; Display Ads <span class="chip">Phase 2</span></span><span class="desc">Flat fee · expansion once YouTube is live</span></span>
+          <span class="price">$750<span> /mo</span></span>
+        </button>
+
+        <div class="pillar-hint">À la carte · billed per use</div>
+        <button class="svc alc" role="switch" aria-checked="false" data-id="prod">
+          <span class="sw"></span>
+          <span class="body"><span class="name">Half-Day Production</span><span class="desc">On-request shoot: internal and polished client-facing content</span></span>
+          <span class="price">$1,000<span> /session</span></span>
+        </button>
+      </div>
+
+      <aside class="summary" aria-live="polite">
+        <h3>Bella Advisors Starter Plan</h3>
+        <div class="sub">6-month minimum · no month-to-month</div>
+        <div class="terms" id="terms" role="radiogroup" aria-label="Commitment term">
+          <button class="term" role="radio" aria-checked="true" data-m="6" data-rate="0"><span class="m">6</span><span class="u">Months</span><span class="save">&nbsp;</span></button>
+          <button class="term" role="radio" aria-checked="false" data-m="9" data-rate="0.05"><span class="m">9</span><span class="u">Months</span><span class="save">5% off</span></button>
+          <button class="term" role="radio" aria-checked="false" data-m="12" data-rate="0.10"><span class="m">12</span><span class="u">Months</span><span class="save">10% off</span></button>
+        </div>
+        <div class="lines" id="lines"></div>
+        <div class="total"><span class="l">Per month</span><span class="v"><span id="monthly">0</span></span></div>
+        <div class="termtotal"><span class="l">Total over <span id="termLabel">6</span> months</span><span class="v" id="termTotal">$0</span></div>
+        <div class="savepill" id="savePill" hidden>You save <b id="saveAmt">$0</b> vs. à la carte across the term</div>
+        <div class="adspend">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+          <span>Advertising budget is paid by Bella directly to Google, never part of the Avanti fee. Production days are billed per session, outside the monthly.</span>
+        </div>
+        <a class="book" href="#contact">Lock this scope →</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CRM / INCLUDED ============================ -->
+<section class="crm">
+  <div class="wrap">
+    <div class="sechead reveal">
+      <span class="eyebrow">Included at no cost</span>
+      <h2>The Avanti CRM comes with the partnership.</h2>
+      <p>Every Starter Plan includes full access to the Avanti Collective CRM: your pipelines, contacts, calendars, and two-way messaging in one place, at no added cost.</p>
+    </div>
+    <div class="crm-card reveal">
+      <div class="inc">
+        <p class="tagline">Free to use</p>
+        <h3>One hub for <b>leads, conversations &amp; follow-up.</b></h3>
+        <p class="crm-value"><b>Normally $500 to $1,000/mo</b> for access and processing. Included here at no cost: Bella uses every feature and pays only for usage.</p>
+        <p>Built on a proven platform, the CRM captures every lead your content generates and keeps the conversation moving, so nothing slips between the video and the discovery call.</p>
+        <ul class="feats">
+          <li>Sales pipelines</li>
+          <li>Contact management</li>
+          <li>Calendars &amp; booking</li>
+          <li>Two-way SMS &amp; email</li>
+          <li>Lead capture forms</li>
+          <li>Automations</li>
+        </ul>
+      </div>
+      <div class="misc">
+        <p class="tagline">Miscellaneous usage, pass-through at cost</p>
+        <p>The platform itself is free. If Bella uses the messaging tools heavily, a handful of tiny per-use charges pass straight through at cost. They're rare at normal volume and always small:</p>
+        <ul>
+          <li><span class="n">Text messages (SMS / MMS)</span><span class="c">fractions of a cent each</span></li>
+          <li><span class="n">Email sends at volume</span><span class="c">pennies per email</span></li>
+          <li><span class="n">Call &amp; voicemail minutes</span><span class="c">per minute</span></li>
+          <li><span class="n">Dedicated phone number</span><span class="c">small monthly rental</span></li>
+          <li><span class="n">AI messaging / content features</span><span class="c">per use</span></li>
+        </ul>
+        <div class="cof">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+          <span>For extended use, we simply ask Bella to keep a card on file to cover these small usage items. You're only ever billed what the platform charges.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ COMPLIANCE ============================ -->
+<section class="trust">
+  <div class="wrap">
+    <div class="trust-grid">
+      <div class="reveal">
+        <span class="eyebrow">Built for a regulated market</span>
+        <h2 style="margin-top:16px">Compliance is the first line of the plan, not the fine print.</h2>
+        <p style="margin-top:18px">Financial services is one wrong claim away from a shut-down ad account. Every campaign we run for Bella is engineered to keep the RIA and the insurance agency clean, so growth never puts the licenses at risk.</p>
+      </div>
+      <div class="badges">
+        <div class="badge reveal">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></span>
+          <div><h4>Special Ad Category tagging</h4><p>Every campaign runs under Meta &amp; Google's required financial-services category, no exceptions.</p></div>
+        </div>
+        <div class="badge reveal">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16M4 12h16M4 19h10"/></svg></span>
+          <div><h4>Layered disclosure codes</h4><p>Ads reference short codes (e.g. BA-RET-01) that link to full SEC-compliant disclosures on your site.</p></div>
+        </div>
+        <div class="badge reveal">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <div><h4>Claims &amp; landing-page match</h4><p>Creative avoids misleading promises; landing pages match ad messaging with no deceptive redirects.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CLOSE ============================ -->
+<section class="close" id="contact">
+  <div class="wrap">
+    <div class="word-lg">AVANTI</div>
+    <h2>Let's turn Patrick's voice into Bella's <span class="gold">most powerful growth channel.</span></h2>
+    <p>Pick a scope, pick a term, and we'll have the content engine running before your competitors notice the lane is open.</p>
+    <div class="actions">
+      <a class="btn-primary" href="mailto:tristan@avantico.work?subject=Bella%20Advisors%20Starter%20Plan">Start the partnership</a>
+      <a class="btn-ghost" href="#build">Revisit the numbers</a>
+    </div>
+    <div class="team">
+      <div><span class="k">Lead &amp; Strategy</span><span class="v">Tristan Oliver</span></div>
+      <div><span class="k">Project Manager</span><span class="v">Valentina</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Avanti Collective"><span class="tick" aria-hidden="true"></span><span class="word">AVANTI</span></a>
+    <p class="fnote">Prepared by Avanti Collective for Bella Advisors. Figures are proposal estimates for planning purposes and exclude advertising spend paid directly to ad platforms. Premium half-day production available on request. Forward by nature.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var PRICES={strat:2250,edit:2250,smm:500,repMeta:100,repGoogle:100,yt:1500,ga:750};
+  var NAMES={strat:"Social Media Strategy",edit:"Video Editing",smm:"Social Media Management",repMeta:"Reputation: Meta",repGoogle:"Reputation: Google Reviews",yt:"YouTube Ads Management",ga:"Google Search & Display Ads"};
+  var ORDER=['strat','edit','smm','repMeta','repGoogle','yt','ga'];
+  var BUNDLE_CREDIT=1000;   // strat+edit together -> 3500
+  var PROD=1000;            // à la carte, per session, not monthly
+  var state={strat:true,edit:true,smm:true,repMeta:false,repGoogle:false,yt:true,ga:false,prod:false};
+  var term={m:6,rate:0};
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+  var svcBtns=[].slice.call(document.querySelectorAll('.svc'));
+  var termBtns=[].slice.call(document.querySelectorAll('.term'));
+  var linesEl=document.getElementById('lines');
+  var monthlyEl=document.getElementById('monthly');
+  var termTotalEl=document.getElementById('termTotal');
+  var termLabelEl=document.getElementById('termLabel');
+  var savePill=document.getElementById('savePill');
+  var saveAmt=document.getElementById('saveAmt');
+
+  function fmt(n){return '$'+Math.round(n).toLocaleString('en-US');}
+  function r20(n){return Math.round(n/20)*20;}   // round to nearest $20
+
+  function tween(el,to,prefix){
+    prefix=prefix||'$';
+    var from=parseFloat(el.getAttribute('data-val')||'0');
+    if(reduce||from===to){el.textContent=prefix+Math.round(to).toLocaleString('en-US');el.setAttribute('data-val',to);return;}
+    var start=null,dur=450;
+    function step(ts){
+      if(!start)start=ts;
+      var p=Math.min((ts-start)/dur,1),e=1-Math.pow(1-p,3),val=from+(to-from)*e;
+      el.textContent=prefix+Math.round(val).toLocaleString('en-US');
+      if(p<1)requestAnimationFrame(step);else el.setAttribute('data-val',to);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function compute(){
+    var items=[],subtotal=0;
+    ORDER.forEach(function(id){ if(state[id]){items.push({id:id,label:NAMES[id],val:PRICES[id]});subtotal+=PRICES[id];} });
+    var bundle=(state.strat&&state.edit)?BUNDLE_CREDIT:0;
+    var afterBundle=subtotal-bundle;
+    var monthly=term.rate>0 ? r20(afterBundle*(1-term.rate)) : afterBundle;   // round only the discounted price to $20; full-price base stays exact
+    var termTotal=monthly*term.m;
+    var saved=(subtotal-monthly)*term.m;           // vs à la carte (no bundle credit, no discount)
+    return {items:items,subtotal:subtotal,bundle:bundle,monthly:monthly,termTotal:termTotal,saved:saved};
+  }
+
+  function render(){
+    var r=compute();
+    var html='';
+    if(r.items.length===0 && !state.prod){
+      html='<div class="line muted"><span class="l">No services selected</span><span class="v">$0</span></div>';
+    }else{
+      r.items.forEach(function(it){
+        html+='<div class="line"><span class="l">'+it.label+'</span><span class="v">'+fmt(it.val)+'<span style="color:var(--muted);font-size:.8em"> /mo</span></span></div>';
+      });
+      if(r.bundle>0) html+='<div class="line credit"><span class="l">Bundle credit · Strategy + Editing</span><span class="v">−'+fmt(r.bundle)+'</span></div>';
+      if(term.rate>0){
+        var afterB=r.subtotal-r.bundle, discShown=afterB-r.monthly;
+        if(discShown>0) html+='<div class="line disc"><span class="l">'+Math.round(term.rate*100)+'% commitment discount · to nearest $20</span><span class="v">−'+fmt(discShown)+'</span></div>';
+      }
+      if(state.prod) html+='<div class="line alc"><span class="l">Half-day production · per session</span><span class="v">'+fmt(PROD)+'</span></div>';
+    }
+    linesEl.innerHTML=html;
+    tween(monthlyEl,r.monthly,'$');
+    tween(termTotalEl,r.termTotal,'$');
+    termLabelEl.textContent=term.m;
+    if(r.saved>0){savePill.hidden=false;tween(saveAmt,r.saved,'$');}else{savePill.hidden=true;}
+  }
+
+  svcBtns.forEach(function(btn){
+    var id=btn.getAttribute('data-id');
+    function toggle(){ state[id]=!state[id]; btn.setAttribute('aria-checked',state[id]?'true':'false'); render(); }
+    btn.addEventListener('click',toggle);
+    btn.addEventListener('keydown',function(e){ if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle();} });
+  });
+  termBtns.forEach(function(btn){
+    function select(){
+      termBtns.forEach(function(b){b.setAttribute('aria-checked','false');});
+      btn.setAttribute('aria-checked','true');
+      term={m:parseInt(btn.getAttribute('data-m'),10),rate:parseFloat(btn.getAttribute('data-rate'))};
+      render();
+    }
+    btn.addEventListener('click',select);
+    btn.addEventListener('keydown',function(e){ if(e.key===' '||e.key==='Enter'){e.preventDefault();select();} });
+  });
+  render();
+
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  }else{ document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');}); }
+})();
+</script>
+
+</body>
+</html>
